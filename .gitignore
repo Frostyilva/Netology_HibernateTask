@@ -1,0 +1,6 @@
+.idea/
+.gigaide/
+*.iml
+target/
+build/
+out/
