@@ -1,23 +1,17 @@
 package ru.netology.hibernatetask;
 
-import jakarta.persistence.EntityManager;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
-public class PersonRepository {
+public interface PersonRepository extends JpaRepository<Person, PersonKey> {
 
-    private final EntityManager entityManager;
+    List<Person> findByCityOfLiving(String city);
 
-    public PersonRepository(EntityManager entityManager) {
-        this.entityManager = entityManager;
-    }
+    List<Person> findByKeyAgeLessThanOrderByKeyAgeAsc(int age);
 
-    public List<Person> getPersonsByCity(String city) {
-        return entityManager
-                .createQuery("select p from Person p where p.cityOfLiving = :city", Person.class)
-                .setParameter("city", city)
-                .getResultList();
-    }
+    Optional<Person> findByKeyNameAndKeySurname(String name, String surname);
 }
